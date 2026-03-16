@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Favourites</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* Make the page full height and use flex layout to push footer down */
+        html, body {
+            height: 100%;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f7;
+        }
+
+        /* Main content wrapper grows to fill space above footer */
+        .content-wrapper {
+            flex: 1;
+        }
+
+        .card {
+            border-radius: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            font-weight: bold;
+            font-size: 1.3rem;
+            background: linear-gradient(90deg, #6a11cb, #2575fc);
+            color: white;
+            padding: 12px 15px;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .badge {
+            font-size: 0.85rem;
+            margin-right: 5px;
+        }
+
+        .btn {
+            border-radius: 50px;
+            font-weight: 500;
+        }
+
+        .btn-success {
+            background: #28a745;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-danger {
+            transition: 0.3s;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .container h2 {
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .form-label {
+            font-weight: 600;
+        }
+
+        /* Navbar */
+        .navbar{
+            display:flex;
+            justify-content:space-between;
+            position: sticky;
+            top: 0;
+            align-items:center;
+            padding:18px 50px;
+            background:rgba(5, 10, 24, 0.582);
+            backdrop-filter: blur(8px);
+            box-shadow:0 4px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        .logo{
+            color:white;
+            font-size:24px;
+            font-weight:bold;
+            letter-spacing:1px;
+        }
+
+        .menu a{
+            position:relative;
+            color:white;
+            text-decoration:none;
+            margin-left:30px;
+            font-size:16px;
+            font-weight:600;
+            transition:0.3s;
+        }
+
+        .menu a::after{
+            content:"";
+            position:absolute;
+            width:0%;
+            height:2px;
+            background:#ffd700;
+            left:0;
+            bottom:-6px;
+            transition:0.3s;
+        }
+
+        .menu a:hover::after{
+            width:100%;
+        }
+
+        .menu a:hover{
+            color:#ffd700;
+        }
+
+        /* Footer */
+        footer{
+            background-color:#222;
+            color:white;
+            padding:15px;
+            text-align:center;
+            flex-shrink: 0; /* ensure footer stays at bottom */
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div class="logo">Travel Destination</div>
+
+    <div class="menu">
+        <a href="/userpage/">Home</a>
+        <a href="/profile/">Profile</a>
+        <a href="/viewpackageuser/">Packages</a>
+        <a href="/viewfavourites/">View Package</a>
+        <a href="/useraboutus/">About Us</a>
+        <a href="/usercontactus/">Contact Us</a>
+        <a href="/favouritecart/">Favourites <span style="color:red;">❤</span></a>
+        <a href="/orderhistory/">Orders</a>
+        <a href="/feedback/">Feedback</a>
+        <a href="/logout/">Logout</a>
+    </div>
+</div>
+
+<!-- Main Content Wrapper -->
+<div class="content-wrapper container mt-5">
+
+    <h2 class="text-center">Favourite Packages</h2>
+
+    {% for fav in favourites %}
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header">
+            {{ fav.package.package_name }}
+        </div>
+
+        <div class="card-body">
+
+            <p><strong>Main Place:</strong> {{ fav.package.main_place }}</p>
+
+            <p>
+                <span class="badge bg-primary">Members: {{ fav.members }}</span>
+                <span class="badge bg-info text-dark">Days: {{ fav.days }}</span>
+                <span class="badge bg-success">Total: ₹ {{ fav.total_amount }}</span>
+            </p>
+
+            <div class="row">
+
+                <!-- Booking Form -->
+                <div class="col-md-8">
+                    <form method="POST" action="/bookfavourite/">
+                        {% csrf_token %}
+                        <input type="hidden" name="fav_id" value="{{ fav.id }}">
+
+                        <div class="mb-3">
+                            <label class="form-label">Members</label>
+                            <input type="number"
+                                   name="members"
+                                   value="{{ fav.members }}"
+                                   min="1"
+                                   class="form-control"
+                                   disabled
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Days</label>
+                            <input type="number"
+                                   name="days"
+                                   value="{{ fav.days }}"
+                                   min="1"
+                                   class="form-control"
+                                   disabled
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Select Travel Date</label>
+                            <input type="date"
+                                   name="travel_date"
+                                   class="form-control"
+                                   min="{{ today|date:'Y-m-d' }}"
+                                   value="{{ fav.travel_date|date:'Y-m-d' }}"
+                                   required>
+                        </div>
+
+                        <button type="submit" class="btn btn-success">
+                           Book Now
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Remove Button -->
+                <div class="col-md-4 d-flex align-items-start justify-content-end">
+                    <form method="POST" action="/removefavourite/">
+                        {% csrf_token %}
+                        <input type="hidden" name="fav_id" value="{{ fav.id }}">
+                        <button type="submit" class="btn btn-danger">
+                            Remove
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+    {% empty %}
+    <h5 class="text-center text-muted">No favourites added.</h5>
+    {% endfor %}
+
+</div> <!-- End content-wrapper -->
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 Travel Destination | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

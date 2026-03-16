@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Packages</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    background:#f1f5f9;
+    margin:0; padding:0;
+}
+
+/* Navbar */
+.navbar {
+    display:flex; justify-content:space-between; align-items:center;
+    position: sticky; top:0; padding:18px 50px;
+    background: rgba(5,10,24,0.7);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+}
+.logo { color:white; font-size:24px; font-weight:bold; letter-spacing:1px; }
+.menu a {
+    position:relative; color:white; text-decoration:none; margin-left:30px;
+    font-size:16px; font-weight:600; transition:0.3s;
+}
+.menu a::after {
+    content:""; position:absolute; width:0%; height:2px; background:#ffd700;
+    left:0; bottom:-6px; transition:0.3s;
+}
+.menu a:hover::after { width:100%; }
+.menu a:hover { color:#ffd700; }
+
+/* Hero Section */
+.hero-header {
+    height: 50vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e');
+    background-size: cover;
+    background-position: center;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center; color:white;
+}
+.hero-header h1 { font-weight:500; font-size:3rem; }
+.hero-header p { font-size:1.2rem; margin-top:10px; }
+
+/* Cards */
+.card {
+    border:none; border-radius:20px; overflow:hidden;
+    backdrop-filter: blur(10px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.1);
+    transition:0.4s ease;
+}
+.card:hover { transform: translateY(-10px); box-shadow:0 20px 40px rgba(0,0,0,0.2); }
+.card-img-wrapper { overflow:hidden; }
+.card img { height:240px; object-fit:cover; transition:0.5s; }
+.card:hover img { transform: scale(1.1); }
+.price { font-size:20px; font-weight:700; color:#ff5722; margin-top:10px; }
+.btn-gradient {
+    background: linear-gradient(90deg, #ff512f, #dd2476);
+    border:none; color:white; border-radius:30px; padding:8px 20px; transition:0.3s;
+}
+.btn-gradient:hover { opacity:0.85; }
+.days-badge {
+    background:#17a2b8; color:white; padding:5px 12px; border-radius:20px; font-size:13px;
+}
+.section-title { font-weight:700; margin-bottom:40px; text-align:center; }
+
+/* Footer */
+footer { background-color:#222; color:white; padding:20px; text-align:center; margin-top:50px; }
+
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div class="logo">Travel Destination</div>
+    <div class="menu">
+        <a href="/userpage/">Home</a>
+        <a href="/profile/">Profile</a>
+        <a href="/viewpackageuser/">Packages</a>
+        <a href="/viewfavourites/">View Package</a>
+        <a href="/useraboutus/">About Us</a>
+        <a href="/usercontactus/">Contact Us</a>
+        <a href="/favouritecart/">Favourites <span style="color:red;">❤</span></a>
+        <a href="/orderhistory/">Orders</a>
+        <a href="/feedback/">Feedback</a>
+        <a href="/logout/">Logout</a>
+    </div>
+</div>
+
+<!-- Hero Section -->
+<div class="hero-header">
+    <div class="animate__animated animate__fadeIn">
+        <h1 class="animate__animated animate__fadeInDown">Discover Amazing Travel Packages</h1>
+        <p class="animate__animated animate__fadeInUp">Handpicked adventures for your next getaway</p>
+        <i class="fas fa-plane fa-3x animate__animated animate__bounce mt-3"></i>
+    </div>
+</div>
+
+<!-- Packages Section -->
+<div class="container py-5">
+    <h2 class="section-title">Our Premium Packages</h2>
+    <div class="row g-4">
+        {% for p in package %}
+        <div class="col-lg-4 col-md-6">
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="{{ p.image.url }}" class="w-100" alt="{{ p.package_name }}">
+                </div>
+                <div class="card-body text-center">
+                    <h5 class="fw-bold">{{ p.package_name }}</h5>
+                    <p class="text-muted mb-1">
+                        <i class="fas fa-map-marker-alt text-danger"></i>
+                        {{ p.main_place }}
+                    </p>
+                    <p class="small text-secondary">{{ p.description|truncatewords:10 }}</p>
+                    <span class="days-badge">{{ p.days }} Days</span>
+                    <p class="price">₹ {{ p.price }}</p>
+                    <a href="/userpackagedetails/?id={{ p.id }}" class="btn btn-gradient w-75">View Details</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Travel Destination | All Rights Reserved</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

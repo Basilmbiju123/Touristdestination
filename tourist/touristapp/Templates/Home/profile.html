@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Profile</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(120deg,#74ebd5,#ACB6E5);
+    min-height:100vh;
+}
+
+/* Navbar */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 50px;
+    background:rgba(0,0,0,0.6);
+    backdrop-filter: blur(8px);
+}
+
+.logo{
+    color:white;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+    margin-left:30px;
+    font-weight:600;
+}
+
+/* Profile Card */
+.profile-card{
+    width:420px;
+    margin:60px auto;
+    border-radius:20px;
+    overflow:hidden;
+    background:white;
+    box-shadow:0 8px 30px rgba(0,0,0,0.2);
+}
+
+/* Banner */
+.profile-banner{
+    height:110px;
+    background:linear-gradient(to right,#ff9966,#ff5e62);
+}
+
+/* Avatar */
+.avatar{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    background:white;
+    margin:auto;
+    margin-top:-50px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:38px;
+    font-weight:bold;
+    color:#ff5e62;
+    border:4px solid white;
+    box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Profile Content */
+.profile-content{
+    padding:25px;
+    text-align:center;
+}
+
+.profile-content h4{
+    font-weight:600;
+    margin-bottom:20px;
+}
+
+/* Info Box */
+.info-box{
+    background:#f8f9fa;
+    border-radius:12px;
+    padding:12px;
+    margin-top:12px;
+    display:flex;
+    align-items:center;
+}
+
+.info-icon{
+    width:40px;
+    height:40px;
+    background:#74ebd5;
+    color:white;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-right:12px;
+}
+
+.info-text{
+    text-align:left;
+}
+
+.label{
+    font-size:13px;
+    color:#777;
+}
+
+.value{
+    font-size:16px;
+    font-weight:600;
+}
+
+/* Button */
+.btn-edit{
+    margin-top:20px;
+    width:100%;
+    border:none;
+    padding:10px;
+    border-radius:25px;
+    font-weight:bold;
+    background:linear-gradient(45deg,#ffd700,#ffae00);
+}
+footer{
+            background-color:#222;
+            color:white;
+            padding:20px;
+            text-align:center;
+        }
+
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div class="logo">Travel Destination</div>
+
+    <div class="menu">
+        <a href="/userpage/">Home</a>
+        <a href="/profile/">Profile</a>
+        <a href="/viewpackageuser/">Packages</a>
+        <a href="/viewfavourites/">View Package</a>
+        <a href="/useraboutus/">About Us</a>
+        <a href="/usercontactus/">Contact Us</a>
+        <a href="/favouritecart/">Favourites <span style="color:red;">❤</span></a>
+        <a href="/orderhistory/">Orders</a>
+        <a href="/feedback/">Feedback</a>
+        <a href="/logout/">Logout</a>
+    </div>
+</div>
+
+
+<div class="profile-card">
+
+{% for x in userdata %}
+
+<div class="profile-banner"></div>
+
+<div class="avatar">
+    {{ x.name|slice:":1"|upper }}
+</div>
+
+<div class="profile-content">
+
+<h4>{{ x.name }}</h4>
+
+<div class="info-box">
+    <div class="info-icon">
+        <i class="fa fa-envelope"></i>
+    </div>
+    <div class="info-text">
+        <div class="label">Email</div>
+        <div class="value">{{ x.email }}</div>
+    </div>
+</div>
+
+<div class="info-box">
+    <div class="info-icon">
+        <i class="fa fa-phone"></i>
+    </div>
+    <div class="info-text">
+        <div class="label">Phone</div>
+        <div class="value">{{ x.phone }}</div>
+    </div>
+</div>
+
+<div class="info-box">
+    <div class="info-icon">
+        <i class="fa fa-lock"></i>
+    </div>
+    <div class="info-text">
+        <div class="label">Password</div>
+        <div class="value">••••••••</div>
+    </div>
+</div>
+
+<a href="/editprofile/?id={{ x.id }}" class="btn btn-edit">
+    Edit Profile
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+<footer class="mt-5">
+    <p>© 2026 Travel Destination | All Rights Reserved</p>
+</footer>
+
+
+</body>
+</html>
+

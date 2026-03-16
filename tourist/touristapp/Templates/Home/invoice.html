@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice #{{ order.id }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ================= NAVBAR ================= */
+        .navbar {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:18px 50px;
+            position: sticky;
+            top: 0;
+            background:rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            color:white;
+            font-size:24px;
+            font-weight:800;
+            letter-spacing:1px;
+        }
+
+        .menu a {
+            color:white;
+            text-decoration:none;
+            margin-left:25px;
+            font-weight:600;
+            transition:.3s;
+        }
+
+        .menu a:hover {
+            color:#ffd700;
+        }
+
+        /* ================= INVOICE ================= */
+        .invoice-container {
+            max-width: 900px;
+            margin: 60px auto;
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .brand-title {
+            font-size: 32px;
+            font-weight: 900;
+            color: #0d6efd;
+        }
+
+        .invoice-number {
+            font-weight: 700;
+            color: #555;
+        }
+
+        .invoice-header {
+            border-bottom: 3px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        .info-label {
+            font-weight: 800;
+        }
+
+        table th {
+            font-weight: 800;
+            font-size: 15px;
+        }
+
+        table td {
+            font-weight: 700;
+        }
+
+        .total-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            font-weight: 800;
+        }
+
+        .total-amount {
+            font-size: 26px;
+            font-weight: 900;
+            color: #198754;
+        }
+
+        .footer-text {
+            font-weight: 700;
+            color: #444;
+        }
+
+        footer {
+            background-color:#111;
+            color:white;
+            padding:15px;
+            text-align:center;
+            margin-top:auto;
+        }
+
+        .no-print {
+            margin-top: 25px;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .navbar, footer, .no-print {
+                display: none;
+            }
+            .invoice-container {
+                box-shadow: none;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">Travel Destination</div>
+    <div class="menu">
+        <a href="/userpage/">Home</a>
+        <a href="/profile/">Profile</a>
+        <a href="/viewpackageuser/">Packages</a>
+        <a href="/viewfavourites/">View Package</a>
+        <a href="/useraboutus/">About Us</a>
+        <a href="/usercontactus/">Contact Us</a>
+        <a href="/favouritecart/">Favourites <span style="color:red;">❤</span></a>
+        <a href="/orderhistory/">Orders</a>
+        <a href="/feedback/">Feedback</a>
+        <a href="/logout/">Logout</a>
+    </div>
+</div>
+
+<!-- INVOICE -->
+<div class="invoice-container">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center invoice-header">
+        <div>
+            <div class="brand-title">Travel Destination</div>
+            <div class="invoice-number">Invoice #INV-{{ order.id }}</div>
+        </div>
+        <div class="text-end">
+            <div><span class="info-label">Payment Date:</span> {{ order.payment_date|date:"d M Y" }}</div>
+            <div>
+                <span class="info-label">Status:</span>
+                {% if order.status == 'Success' %}
+                    <span class="badge bg-success">Paid</span>
+                {% else %}
+                    <span class="badge bg-warning text-dark">{{ order.status }}</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Info -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="info-label">Billed To:</div>
+            <div>{{ order.user.name }}</div>
+        </div>
+        <div class="col-md-6 text-end">
+            <div class="info-label">Travel Date:</div>
+            <div>{{ order.travel_date|date:"d M Y" }}</div>
+        </div>
+    </div>
+
+    <!-- Package Details -->
+    <h5 class="mb-3 fw-bold">Package Details</h5>
+
+    <table class="table table-bordered align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Package Name</th>
+                <th>Main Place</th>
+                <th>Members</th>
+                <th>Days</th>
+                <th class="text-end">Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{ order.package_name }}</td>
+                <td>{{ order.main_place }}</td>
+                <td>{{ order.members }}</td>
+                <td>{{ order.days }}</td>
+                <td class="text-end">₹ {{ order.amount }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Total -->
+    <div class="row justify-content-end mt-4">
+        <div class="col-md-4">
+            <div class="total-box text-end">
+                <div>Total Paid</div>
+                <div class="total-amount">₹ {{ order.amount }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Button -->
+    <div class="text-end no-print">
+        <button onclick="window.print()" class="btn btn-primary px-4 py-2 fw-bold">
+            Download / Print Invoice
+        </button>
+    </div>
+
+    <!-- Footer Text -->
+    <div class="text-center mt-5 footer-text">
+        Thank you for choosing Travel Destination.<br>
+        We wish you a pleasant and safe journey!
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 Travel Destination | All Rights Reserved
+</footer>
+
+</body>
+</html>
+

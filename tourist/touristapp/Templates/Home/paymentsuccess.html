@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Successful</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin:0;
+            background: #eef2f7;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+            /* Sticky footer layout */
+            min-height:100vh;
+            display:flex;
+            flex-direction:column;
+        }
+
+        /* ================= NAVBAR ================= */
+        .navbar{
+            display:flex;
+            justify-content:space-between;
+            position: sticky;
+            top: 0;
+            align-items:center;
+            padding:18px 50px;
+            background:rgba(5, 10, 24, 0.582);
+            backdrop-filter: blur(8px);
+            box-shadow:0 4px 15px rgba(0,0,0,0.3);
+            z-index:1000;
+        }
+
+        .logo{
+            color:white;
+            font-size:24px;
+            font-weight:bold;
+            letter-spacing:1px;
+        }
+
+        .menu a{
+            position:relative;
+            color:white;
+            text-decoration:none;
+            margin-left:30px;
+            font-size:16px;
+            font-weight:600;
+            transition:0.3s;
+        }
+
+        .menu a::after{
+            content:"";
+            position:absolute;
+            width:0%;
+            height:2px;
+            background:#ffd700;
+            left:0;
+            bottom:-6px;
+            transition:0.3s;
+        }
+
+        .menu a:hover::after{
+            width:100%;
+        }
+
+        .menu a:hover{
+            color:#ffd700;
+        }
+
+        /* Content wrapper pushes footer down */
+        .content {
+            flex:1;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        }
+
+        /* ================= SUCCESS CARD ================= */
+        .card {
+            width: 450px;
+            border-radius: 15px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+            text-align: center;
+            padding: 30px;
+        }
+
+        .btn {
+            border-radius: 30px;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #2575fc;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: #1a5ed0;
+        }
+
+        .text-success {
+            color: #28a745 !important;
+        }
+
+        /* ================= FOOTER ================= */
+        footer{
+            background-color:#222;
+            color:white;
+            padding:20px;
+            text-align:center;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<div class="navbar">
+    <div class="logo">Travel Destination</div>
+
+    <div class="menu">
+        <a href="/userpage/">Home</a>
+        <a href="/profile/">Profile</a>
+        <a href="/viewpackageuser/">Packages</a>
+        <a href="/viewfavourites/">View Package</a>
+        <a href="/useraboutus/">About Us</a>
+        <a href="/usercontactus/">Contact Us</a>
+        <a href="/favouritecart/">Favourites <span style="color:red;">❤</span></a>
+        <a href="/orderhistory/">Orders</a>
+        <a href="/feedback/">Feedback</a>
+        <a href="/logout/">Logout</a>
+    </div>
+</div>
+
+<!-- ================= CONTENT ================= -->
+<div class="content">
+    <div class="card">
+        <h3 class="text-success mb-3">Payment Successful!</h3>
+
+        <p><strong>Amount Paid:</strong> ₹ {{ payment.amount }}</p>
+        <p><strong>Cardholder Name:</strong> {{ payment.card_name }}</p>
+        <p><strong>Payment Date:</strong> {{ payment.payment_date|date:"d M Y, H:i" }}</p>
+
+        <a href="/viewpackageuser/" class="btn btn-primary mt-3 w-100">
+            Back to Packages
+        </a>
+    </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+    <p>© 2026 Travel Destination | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

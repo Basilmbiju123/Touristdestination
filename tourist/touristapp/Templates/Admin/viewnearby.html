@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nearby Places & Hotels - Admin</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    font-family:'Montserrat',sans-serif;
+    background:linear-gradient(135deg,#f0f2f5,#d9e2ec);
+}
+
+/* Navbar */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    background:rgba(5,10,24,0.8);
+    backdrop-filter:blur(8px);
+    box-shadow:0 4px 15px rgba(0,0,0,0.3);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    color:white;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    font-weight:600;
+    position:relative;
+}
+
+.menu a::after{
+    content:"";
+    position:absolute;
+    width:0%;
+    height:2px;
+    background:#ffd700;
+    left:0;
+    bottom:-4px;
+    transition:0.3s;
+}
+
+.menu a:hover::after{
+    width:100%;
+}
+
+.menu a:hover{
+    color:#ffd700;
+}
+
+/* Section titles */
+
+.section-title{
+    font-weight:700;
+    margin:40px 0 20px;
+    text-align:center;
+    color:#333;
+}
+
+/* Cards */
+
+.card{
+    border:none;
+    border-radius:15px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 12px 35px rgba(0,0,0,0.15);
+}
+
+.card img{
+    border-top-left-radius:15px;
+    border-top-right-radius:15px;
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.card-body{
+    padding:15px;
+}
+
+.card-body h4{
+    font-weight:700;
+}
+
+.card-body p{
+    font-size:14px;
+    color:#555;
+}
+
+.btn-sm{
+    border-radius:8px;
+}
+
+/* Image grid */
+
+.card-images{
+    margin-top:10px;
+}
+
+.card-images img{
+    height:140px;
+    border-radius:10px;
+    margin-bottom:10px;
+    object-fit:cover;
+    transition:0.3s;
+}
+
+.card-images img:hover{
+    transform:scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<div class="navbar">
+
+<div class="logo">Travel Admin</div>
+
+<div class="menu">
+
+<a href="/Admin/admin/">Home</a>
+<a href="/adddestination/">Add Destination</a>
+<a href="/addpackage/">Add Package</a>
+<a href="/viewpackage/">View Package</a>
+<a href="/viewnearby/">View Nearby</a>
+<a href="/viewdestination/">View Destination</a>
+<a href="/userdetails/">Users</a>
+<a href="/viewbookings/">Bookings</a>
+<a href="/viewfeedback/">Feedback</a>
+<a href="/logout/">Logout</a>
+
+</div>
+</div>
+
+
+<div class="container mt-5">
+
+
+<!-- Nearby Places -->
+
+<h2 class="section-title">Nearby Places</h2>
+
+<div class="row g-4">
+
+{% for place in places %}
+
+<div class="col-md-6 col-lg-4">
+
+<div class="card p-3">
+
+{% if place.images.first %}
+<img src="{{ place.images.first.image.url }}">
+{% endif %}
+
+<div class="card-body">
+
+<h4>{{ place.place_name }}</h4>
+
+<p>{{ place.place_description|truncatechars:100 }}</p>
+
+<p><strong>Package:</strong> {{ place.package.package_name }}</p>
+
+<div class="d-flex justify-content-between mt-2">
+
+<a href="/editnearby/?id={{ place.id }}" class="btn btn-sm btn-primary">Edit</a>
+
+
+<!-- DELETE NEARBY -->
+
+<form method="POST" action="/deletenearby/" style="display:inline;">
+
+{% csrf_token %}
+
+<input type="hidden" name="id" value="{{ place.id }}">
+
+<button type="submit"
+class="btn btn-sm btn-danger"
+onclick="return confirm('Delete this place?')">
+
+Delete
+
+</button>
+
+</form>
+
+</div>
+
+
+<!-- IMAGES -->
+
+<div class="card-images row mt-2">
+
+{% for img in place.images.all %}
+
+<div class="col-6">
+
+<img src="{{ img.image.url }}" class="img-fluid">
+
+<form method="POST" action="/deleteplaceimage/">
+
+{% csrf_token %}
+
+<input type="hidden" name="image_id" value="{{ img.id }}">
+
+<button type="submit"
+class="btn btn-sm btn-danger w-100 mt-1"
+onclick="return confirm('Delete this image?')">
+
+Delete
+
+</button>
+
+</form>
+
+</div>
+
+{% empty %}
+
+<p>No images</p>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<p class="text-center">No nearby places added.</p>
+
+{% endfor %}
+
+</div>
+
+
+
+<!-- Hotels -->
+
+<h2 class="section-title mt-5">Hotels</h2>
+
+<div class="row g-4">
+
+{% for hotel in hotels %}
+
+<div class="col-md-6 col-lg-4">
+
+<div class="card p-3">
+
+{% if hotel.images.first %}
+<img src="{{ hotel.images.first.image.url }}">
+{% endif %}
+
+<div class="card-body">
+
+<h4 class="text-success">{{ hotel.hotelname }}</h4>
+
+<p>{{ hotel.roomdescription|truncatechars:100 }}</p>
+
+<p><strong>Package:</strong> {{ hotel.package.package_name }}</p>
+
+<p><strong>Contact:</strong> {{ hotel.phone }}</p>
+
+<div class="d-flex justify-content-between mt-2">
+
+<a href="/edithotel/?id={{ hotel.id }}" class="btn btn-sm btn-primary">Edit</a>
+
+<a href="/deletehotel/?id={{ hotel.id }}"
+class="btn btn-sm btn-danger"
+onclick="return confirm('Delete this hotel?')">
+
+Delete
+
+</a>
+
+</div>
+
+
+<!-- HOTEL IMAGES -->
+
+<div class="card-images row mt-2">
+
+{% for img in hotel.images.all %}
+
+<div class="col-6">
+
+<img src="{{ img.image.url }}" class="img-fluid">
+
+<form method="POST" action="/deletehotelimage/">
+
+{% csrf_token %}
+
+<input type="hidden" name="image_id" value="{{ img.id }}">
+
+<button type="submit"
+class="btn btn-sm btn-danger w-100 mt-1"
+onclick="return confirm('Delete this image?')">
+
+Delete
+
+</button>
+
+</form>
+
+</div>
+
+{% empty %}
+
+<p>No images</p>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<p class="text-center">No hotels added.</p>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</body>
+</html>

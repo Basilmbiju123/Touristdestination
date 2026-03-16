@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Travel Packages - Admin</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body{
+            background: linear-gradient(120deg, #f8f9fa, #e9ecef);
+            font-family: Arial, Helvetica, sans-serif;
+            margin:0;
+            padding:0;
+        }
+
+        /* Navbar */
+        .navbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:18px 50px;
+            position: sticky;
+            top: 0;
+            background:rgba(5, 10, 24, 0.85);
+            backdrop-filter: blur(8px);
+            box-shadow:0 4px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        .logo{
+            color:white;
+            font-size:24px;
+            font-weight:bold;
+            letter-spacing:1px;
+        }
+
+        .menu a{
+            position:relative;
+            color:white;
+            text-decoration:none;
+            margin-left:25px;
+            font-size:16px;
+            font-weight:600;
+            transition:0.3s;
+        }
+
+        .menu a::after{
+            content:"";
+            position:absolute;
+            width:0%;
+            height:2px;
+            background:#ffd700;
+            left:0;
+            bottom:-6px;
+            transition:0.3s;
+        }
+
+        .menu a:hover::after{
+            width:100%;
+        }
+
+        .menu a:hover{
+            color:#ffd700;
+        }
+
+        /* Section Title */
+        .section-title{
+            text-align:center;
+            margin:40px 0 20px;
+            font-size:28px;
+            font-weight:700;
+            color:#333;
+        }
+
+        /* Add Button */
+        .btn-add{
+            display:block;
+            margin:0 auto 30px;
+            font-weight:600;
+            padding:8px 20px;
+        }.btn-add {
+    display: inline-block;
+    margin: 10px 0;        /* reduce vertical spacing */
+    font-weight: 600;
+    font-size: 13px;       /* smaller font */
+    padding: 6px 12px;     /* smaller button height and width */
+    border-radius: 12px;   /* rounded corners */
+    width: auto;           /* fit to content */
+    transition: 0.3s;
+}
+
+.btn-add:hover {
+    background-color: #e0a800; /* slightly darker on hover */
+    color: rgb(20, 19, 19);
+}
+
+        /* Package Cards */
+        .card{
+            border:none;
+            border-radius:12px;
+            box-shadow:0 6px 18px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height:100%;
+        }
+
+        .card:hover{
+            transform: translateY(-6px);
+            box-shadow:0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .card img{
+            height:180px;
+            object-fit:cover;
+            border-top-left-radius:12px;
+            border-top-right-radius:12px;
+        }
+
+        .card-body{
+            display:flex;
+            flex-direction:column;
+            justify-content:space-between;
+        }
+
+        .price{
+            color:#ff5733;
+            font-weight:bold;
+            font-size:18px;
+            margin-top:8px;
+        }
+
+        .w-45{
+            width:48%;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">Travel Admin</div>
+
+    <div class="menu">
+        <a href="/Admin/admin/">Home</a>
+        <a href="/adddestination/">Add Destination</a>
+        <a href="/addpackage/">Add Package</a>
+        <a href="/viewpackage/">View Package</a>
+        <a href="/viewnearby/">View Nearby</a>
+        <a href="/viewdestination/">View Destination</a>
+        <a href="/userdetails/">Users </a>
+        <a href="/viewbookings/">Bookings</a>
+        <a href="/viewfeedback/">Feedback</a>
+        <a href="/logout/">Logout</a>
+    </div>
+</div>
+
+<!-- Main Container -->
+<div class="container">
+    <h2 class="section-title">Our Travel Packages</h2>
+
+    <a href="/addnearby/" class="btn btn-warning btn-add">Add Nearby Places</a>
+
+    <div class="row">
+        {% for p in package %}
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <img src="{{ p.image.url }}" alt="{{ p.package_name }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ p.package_name }}</h5>
+                    <p class="text-muted">{{ p.main_place }}</p>
+                    <p>{{ p.description|truncatechars:80 }}</p>
+                    <p>{{ p.days }} Days</p>
+                    <p class="price">₹ {{ p.price }}</p>
+
+                    <div class="d-flex justify-content-between mt-3">
+                        <a href="/viewnearby/?package_id={{ p.id }}" class="btn btn-primary btn-sm w-45">View Details</a>
+                        <a href="/editpackage/?id={{ p.id }}" class="btn btn-warning btn-sm w-45">Edit</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center">
+            <p>No packages found.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>

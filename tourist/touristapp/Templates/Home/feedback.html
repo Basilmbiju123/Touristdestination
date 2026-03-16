@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Feedback</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                        url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar-custom {
+            display:flex;
+            justify-content:space-between;
+            position:sticky;
+            top:0;
+            align-items:center;
+            padding:18px 50px;
+            background:rgba(5, 10, 24, 0.85);
+            backdrop-filter: blur(8px);
+            box-shadow:0 4px 15px rgba(0,0,0,0.3);
+            z-index:1000;
+        }
+
+        .logo{
+            color:white;
+            font-size:24px;
+            font-weight:bold;
+        }
+
+        .menu a{
+            position:relative;
+            color:white;
+            text-decoration:none;
+            margin-left:25px;
+            font-size:15px;
+            font-weight:600;
+            transition:0.3s;
+        }
+
+        .menu a:hover{
+            color:#ffd700;
+        }
+
+        .menu a::after{
+            content:"";
+            position:absolute;
+            width:0%;
+            height:2px;
+            background:#ffd700;
+            left:0;
+            bottom:-6px;
+            transition:0.3s;
+        }
+
+        .menu a:hover::after{
+            width:100%;
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+        .feedback-card {
+            border-radius: 15px;
+            background: white;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            box-shadow: none;
+            border-color: #2a5298;
+        }
+
+        .btn-primary {
+            background-color: #2a5298;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #1e3c72;
+        }
+
+        .readonly-input {
+            background-color: #f1f1f1;
+        }
+
+        footer{
+            background:#111;
+            color:white;
+            padding:15px;
+            text-align:center;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar-custom">
+    <div class="logo">Travel Destination</div>
+
+    <div class="menu">
+        <a href="/userpage/">Home</a>
+        <a href="/profile/">Profile</a>
+        <a href="/viewpackageuser/">Packages</a>
+        <a href="/viewfavourites/">View Package</a>
+        <a href="/useraboutus/">About Us</a>
+        <a href="/usercontactus/">Contact Us</a>
+        <a href="/favouritecart/">Favourites <span style="color:red;">❤</span></a>
+        <a href="/orderhistory/">Orders</a>
+        <a href="/feedback/">Feedback</a>
+        <a href="/logout/">Logout</a>
+    </div>
+</div>
+
+<div class="main-content">
+
+    <div class="container mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+
+                <div class="card shadow-lg p-4 feedback-card">
+
+                    <h3 class="text-center mb-4 text-primary">Give Your Feedback</h3>
+
+                    {% if message %}
+                        <div class="alert alert-{{ message_type }} alert-dismissible fade show">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endif %}
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <!-- Auto Name -->
+                        <div class="mb-3">
+                            <label class="form-label">Your Name</label>
+                            <input type="text"
+                                   class="form-control readonly-input"
+                                   value="{{ user.name }}"
+                                   readonly>
+                        </div>
+
+                        <!-- Auto Email -->
+                        <div class="mb-3">
+                            <label class="form-label">Your Email</label>
+                            <input type="email"
+                                   class="form-control readonly-input"
+                                   value="{{ user.email }}"
+                                   readonly>
+                        </div>
+
+                        <!-- Rating -->
+                        <div class="mb-3">
+                            <label class="form-label">Rating</label>
+                            <select name="rating" class="form-select" required>
+                                <option value="">Select Rating</option>
+                                <option value="5">⭐⭐⭐⭐⭐ - Excellent</option>
+                                <option value="4">⭐⭐⭐⭐ - Very Good</option>
+                                <option value="3">⭐⭐⭐ - Good</option>
+                                <option value="2">⭐⭐ - Average</option>
+                                <option value="1">⭐ - Poor</option>
+                            </select>
+                        </div>
+
+                        <!-- Feedback -->
+                        <div class="mb-3">
+                            <label class="form-label">Your Feedback</label>
+                            <textarea name="feedback"
+                                      class="form-control"
+                                      rows="4"
+                                      placeholder="Write your experience here..."
+                                      required></textarea>
+                        </div>
+
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary px-4">
+                                Submit Feedback
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Travel Destination | All Rights Reserved
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

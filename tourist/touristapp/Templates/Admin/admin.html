@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Admin Dashboard</title>
+
+<style>
+
+/* Full Background */
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+    url("https://images.pexels.com/photos/13685149/pexels-photo-13685149.jpeg?cs=srgb&dl=pexels-ernestos-vitouladitis-25434227-13685149.jpg&fm=jpg");
+     background-size:cover;
+}
+
+
+/* Navbar */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 50px;
+    position: sticky;
+    top: 0;
+    background:rgba(0,0,0,0.6);
+    backdrop-filter: blur(8px);
+    box-shadow:0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* Logo */
+.logo{
+    color:white;
+    font-size:24px;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+/* Menu */
+.menu a{
+    position:relative;
+    color:white;
+    text-decoration:none;
+    margin-left:30px;
+    font-size:16px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+/* Hover underline animation */
+.menu a::after{
+    content:"";
+    position:absolute;
+    width:0%;
+    height:2px;
+    background:#ffd700;
+    left:0;
+    bottom:-6px;
+    transition:0.3s;
+}
+
+.menu a:hover::after{
+    width:100%;
+}
+
+.menu a:hover{
+    color:#ffd700;
+}
+
+
+/* Center Text */
+.main{
+    height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:45px;
+    font-weight:bold;
+    text-shadow:2px 2px 8px black;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div class="logo">Travel Admin</div>
+
+    <div class="menu">
+        <a href="/Admin/admin/">Home</a>
+        <a href="/adddestination/">Add Destination</a>
+        <a href="/addpackage/">Add Package</a>
+        <a href="/viewpackage/">View Package</a>
+        <a href="/viewnearby/">View Nearby</a>
+        <a href="/viewdestination/">View Destination</a>
+        <a href="/userdetails/">Users </a>
+        <a href="/viewbookings/">Bookings</a>
+        <a href="/viewfeedback/">Feedback</a>
+        <a href="/logout/">Logout</a>
+    </div>
+</div>
+{% if success %}
+<script>
+    alert("{{ success }}");
+</script>
+{% endif %}
+<!-- Main Content -->
+<div class="main">
+    Manage Travel Destinations
+</div>
+
+</body>
+</html>
